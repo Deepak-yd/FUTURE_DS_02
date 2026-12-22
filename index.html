@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RavenStack SaaS Retention &amp; Churn Analytics | FUTURE_DS_02</title>
+  <meta name="description" content="Client-ready SaaS customer retention & churn analytics dashboard on the 5-table RavenStack dataset (33,100 rows): MRR/ARR exposure, censoring-aware cohorts, Kaplan-Meier survival curve, Wilson CI churn drivers, SLA audit, and live retention ROI simulator." />
+  <link rel="stylesheet" href="assets/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true" style="background: var(--teal);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">RavenStack SaaS Retention &amp; Churn Analytics</h1>
+            <p class="brand-sub">2023–2024 · 5-Table Relational Audit (33,100 rows) · Dataset: River @ Rivalytics · FUTURE_DS_02</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="icon-btn" href="docs/ANALYSIS_REPORT.md" target="_blank" rel="noopener" title="Open Executive Report">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span class="btn-label">Report</span>
+          </a>
+          <a class="icon-btn" href="https://github.com/Deepak-yd/FUTURE_DS_02" target="_blank" rel="noopener" title="View GitHub Repository">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5z" />
+            </svg>
+            <span class="btn-label">GitHub</span>
+          </a>
+          <button type="button" class="icon-btn" id="btn-print" title="Print or Save PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span class="btn-label">PDF</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+            <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Dashboard sections">
+        <div class="tab-bar-inner">
+          <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-tab="overview">Overview &amp; MRR</button>
+          <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="cohorts">Cohorts &amp; Survival</button>
+          <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="drivers">Churn Drivers &amp; Simulator</button>
+          <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="reasons">Reasons, SLA &amp; Usage</button>
+          <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="audit">Accounts, Roadmap &amp; Audit</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="filter-bar" aria-label="Global filters">
+      <div class="filter-inner">
+        <div class="filter-controls">
+          <label class="filter-field">
+            <span>Industry</span>
+            <select id="filter-industry"><option value="ALL">All Industries</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Referral</span>
+            <select id="filter-referral"><option value="ALL">All Sources</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Country</span>
+            <select id="filter-country"><option value="ALL">All Countries</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Plan Tier</span>
+            <select id="filter-plan"><option value="ALL">All Plans</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Signup Year</span>
+            <select id="filter-year">
+              <option value="ALL">All (2023–2024)</option>
+              <option value="0">2023</option>
+              <option value="1">2024</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-meta">
+          <span class="scope-pill" id="scope-pill">500 accounts · 5,000 subs</span>
+          <button type="button" class="ghost-btn" id="btn-reset">Reset</button>
+          <button type="button" class="primary-btn" id="btn-export-csv">Export Filtered CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="main">
+      <div id="load-error" class="card hidden" style="border-color: var(--red); color: var(--red);">
+        <strong>Unable to load <code>data/dashboard_data.js</code>.</strong> Run <code>npm run analyze</code> to regenerate.
+      </div>
+
+      <!-- TAB 1: OVERVIEW & MRR -->
+      <section class="tab-panel active" id="panel-overview" role="tabpanel">
+        <div class="insight-banner" id="dynamic-banner"></div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Monthly New MRR vs. Churned MRR (2023–2024)</h2>
+              <p class="card-sub">Hover any month to inspect new subscriptions, churned subscriptions, MRR added, MRR lost, and Net New MRR.</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background: var(--blue)"></i>New MRR</span>
+              <span><i class="dot" style="background: var(--red)"></i>Churned MRR</span>
+              <span><i class="line-swatch" style="background: var(--emerald)"></i>Net New MRR</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-mrr"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>MRR Concentration by Plan Tier</h2>
+                <p class="card-sub">Subscription count share vs. MRR share and churned MRR</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-plan-mrr"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Subscription Churn by Billing &amp; Lifecycle Flag</h2>
+                <p class="card-sub">Compares monthly vs. annual, auto-renew, paid vs. trial, upgrade &amp; downgrade flags</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="table-sub-slices">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Segment</th>
+                    <th class="num">Subs</th>
+                    <th class="num">Churned</th>
+                    <th class="num">Churn %</th>
+                    <th class="num">Total MRR</th>
+                    <th class="num">Lost MRR</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COHORTS & SURVIVAL -->
+      <section class="tab-panel" id="panel-cohorts" role="tabpanel">
+        <div class="insight-banner" style="border-left-color: var(--amber); background: var(--amber-soft);">
+          <span><strong>Censoring &amp; Right-Boundary Note:</strong> 41.4% of subscriptions (2,069 / 5,000) started in <code>2024-Q4</code> near the <code>2024-12-31</code> cutoff, pulling the raw median churned lifetime down to <strong>42 days</strong>. Among mature cohorts (<code>2023-Q1</code>–<code>2024-Q2</code>, n=188 churned), median churned lifetime is <strong>154 days (~5.1 mo)</strong> with M1 retention consistently <strong>99.1%–100.0%</strong>.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Quarterly Subscription Cohort Retention Matrix</h2>
+              <p class="card-sub">Strictly censoring-aware — dashed cells ("—") have not reached that tenure window yet as of 2024-12-31.</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="cohort-heatmap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Kaplan-Meier Subscription Survival Curve</h2>
+              <p class="card-sub">Recomputed live for the current filter selection across Day 0 to Day 600 (includes 13 same-day Day-0 exits).</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="line-swatch" style="background: var(--ink)"></i>All Filtered</span>
+              <span><i class="line-swatch" style="background: var(--blue)"></i>Enterprise</span>
+              <span><i class="line-swatch" style="background: var(--teal)"></i>Pro</span>
+              <span><i class="line-swatch" style="background: var(--amber)"></i>Basic</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-km"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CHURN DRIVERS & SIMULATOR -->
+      <section class="tab-panel" id="panel-drivers" role="tabpanel">
+        <div class="card simulator-card">
+          <div class="card-head">
+            <div>
+              <h2>Retention ROI Simulator (Saved MRR / ARR)</h2>
+              <p class="card-sub">Quantify recurring revenue preserved from reducing churn across the current filtered subscription pool.</p>
+            </div>
+            <div class="preset-group">
+              <button type="button" class="chip-btn" data-red="10" data-scope="all">10% All Plans</button>
+              <button type="button" class="chip-btn active" data-red="25" data-scope="ent">25% Enterprise Focus</button>
+              <button type="button" class="chip-btn" data-red="20" data-scope="all">20% All Plans</button>
+              <button type="button" class="chip-btn" data-red="40" data-scope="ent">40% Enterprise</button>
+            </div>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="slider-group">
+                <div class="slider-label"><label for="sim-red">Churn Reduction Target</label><strong id="sim-red-val">25%</strong></div>
+                <input type="range" id="sim-red" min="0" max="60" step="5" value="25" />
+                <div class="slider-scale"><span>0%</span><span>20%</span><span>40%</span><span>60%</span></div>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><label for="sim-gm">Assumed SaaS Gross Margin</label><strong id="sim-gm-val">80%</strong></div>
+                <input type="range" id="sim-gm" min="60" max="90" step="5" value="80" />
+                <div class="slider-scale"><span>60%</span><span>75%</span><span>90%</span></div>
+              </div>
+              <label class="filter-field">
+                <span>Focus Scope</span>
+                <select id="sim-scope">
+                  <option value="all">All Plan Tiers</option>
+                  <option value="ent" selected>Enterprise Only (74.7% MRR share)</option>
+                  <option value="smb">Pro + Basic Only</option>
+                </select>
+              </label>
+              <p class="sim-note">Calculated directly against observed <code>churned_mrr</code> in the current filter slice. Illustrative annualization: <code>ARR = MRR × 12</code>.</p>
+            </div>
+            <div class="sim-results" id="sim-results"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Account Churn by Industry (95% Wilson CI)</h2>
+                <p class="card-sub">Black whiskers show exact 95% confidence bounds; dashed line = selection avg.</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-ind-ci"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Account Churn by Referral Source (95% Wilson CI)</h2>
+                <p class="card-sub">Event-sourced accounts churn ~2.1× partner-referred accounts overall.</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-ref-ci"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Account Churn by Country (95% Wilson CI)</h2>
+                <p class="card-sub">Small non-US samples produce wide confidence intervals — avoid knee-jerk geo cuts.</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-ctry-ci"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Chi-Square Independence Tests (Full Dataset)</h2>
+                <p class="card-sub">Distinguishes real directional signals from random sample noise (n=500 accounts).</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="table-stats">
+                <thead>
+                  <tr>
+                    <th>Hypothesis Test</th>
+                    <th class="num">χ²</th>
+                    <th class="num">df</th>
+                    <th class="num">p-value</th>
+                    <th>Conclusion</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REASONS, SLA & USAGE -->
+      <section class="tab-panel" id="panel-reasons" role="tabpanel">
+        <div class="kpi-grid" id="reason-kpis" style="grid-template-columns: repeat(4, minmax(0, 1fr));"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Churn Reason Codes (600 Events)</h2>
+                <p class="card-sub">Includes refund total and preceding upgrade/downgrade counts per reason.</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-reasons"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Exit Feedback Text Distribution</h2>
+                <p class="card-sub">24.7% of churn events omit free-text feedback.</p>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-feedback"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Support SLA Priority Audit (2,000 Tickets)</h2>
+              <p class="card-sub">Urgent tickets receive virtually identical resolution &amp; response times as Low priority — key operational fix.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-sla">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th class="num">Tickets</th>
+                  <th class="num">Escalations</th>
+                  <th class="num">Avg Resolution (Hrs)</th>
+                  <th class="num">Avg FRT (Mins)</th>
+                  <th class="num">CSAT Response %</th>
+                  <th class="num">Avg CSAT (1–5)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Top 12 Features by Usage Count (25,000 Logs)</h2>
+              <p class="card-sub">Beta error rates (30.6% events w/ errors) mirror core features (31.0%). Note timestamp drift flag in Audit tab.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-features">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th class="num">Events</th>
+                  <th class="num">Total Usage</th>
+                  <th class="num">Avg Duration (s)</th>
+                  <th class="num">Errors</th>
+                  <th class="num">Errors / Event</th>
+                  <th class="num">Beta %</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ACCOUNTS, ROADMAP & AUDIT -->
+      <section class="tab-panel" id="panel-audit" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Prioritized Retention Playbook &amp; 90-Day Roadmap</h2>
+              <p class="card-sub">Grounded in statistically honest signals (see <code>docs/ANALYSIS_REPORT.md</code>).</p>
+            </div>
+          </div>
+          <div class="roadmap-grid">
+            <article class="roadmap-card p0">
+              <div class="roadmap-head"><span class="badge p0">P0 · Days 1–30</span><span class="roadmap-scope">Enterprise (74.7% MRR)</span></div>
+              <h3>Protect High-Value Enterprise Base</h3>
+              <p>Enterprise avg MRR is $5,844 vs $561 Basic (~10.4× revenue weight). Launch dedicated QBR check-ins, post-upgrade 90-day onboarding (20.5% of churn follows an upgrade!), and save-desk triggers on downgrade flags (+32% churn risk).</p>
+              <div class="roadmap-metric">Target: 25% lower Ent. churn → $2.78M ARR saved</div>
+            </article>
+            <article class="roadmap-card p0">
+              <div class="roadmap-head"><span class="badge p0">P0 · Days 1–30</span><span class="roadmap-scope">Support Operations</span></div>
+              <h3>Fix Flat Priority SLA Routing</h3>
+              <p>Urgent tickets take 34.6h resolution &amp; 86m FRT — virtually identical to Low (36.3h / 91m). Enforce ≤30m FRT &amp; ≤12h resolution for Urgent, and cut 41.3% CSAT non-response with 1-click post-close surveys.</p>
+              <div class="roadmap-metric">Target: Urgent FRT &lt;30m · CSAT response &gt;75%</div>
+            </article>
+            <article class="roadmap-card p0">
+              <div class="roadmap-head"><span class="badge p0">P0 · Days 15–45</span><span class="roadmap-scope">Data &amp; Product Eng</span></div>
+              <h3>Reconcile Churn Telemetry &amp; Timestamps</h3>
+              <p>Resolve mismatch between <code>accounts.churn_flag</code> (110) and <code>churn_events</code> (352 accounts), fix timestamp drift (76.6% usage &amp; 53.8% tickets pre-date signup/start), and replace colliding short <code>usage_id</code>s with UUIDv4.</p>
+              <div class="roadmap-metric">Target: 0 drift / mismatch rows before ML churn model</div>
+            </article>
+            <article class="roadmap-card p1">
+              <div class="roadmap-head"><span class="badge p1">P1 · Days 30–60</span><span class="roadmap-scope">DevTools Vertical (31.0% churn)</span></div>
+              <h3>DevTools Fit &amp; Onboarding Audit</h3>
+              <p>DevTools accounts churn at nearly 2× Cybersecurity (16.0%) and EdTech (16.5%). Pair technical SE onboarding with feature-gap discovery interviews focused on the top reported exit reasons (<code>features</code> 19.0%, <code>support</code> 17.3%).</p>
+              <div class="roadmap-metric">Target: Bring DevTools churn below 22%</div>
+            </article>
+            <article class="roadmap-card p1">
+              <div class="roadmap-head"><span class="badge p1">P1 · Days 30–90</span><span class="roadmap-scope">Growth &amp; Channels</span></div>
+              <h3>Rebalance Event → Partner Acquisition</h3>
+              <p>Event referrals churn at 30.2% vs. 14.6% for Partner and 17.5% Organic. Tighten ICP qualification for event leads and expand co-selling partner incentives rather than cutting small countries prematurely (low n).</p>
+              <div class="roadmap-metric">Target: Shift paid mix +15% to partner/organic</div>
+            </article>
+            <article class="roadmap-card p2">
+              <div class="roadmap-head"><span class="badge p2">P2 · Days 45–90</span><span class="roadmap-scope">Win-Backs &amp; Annual Billing</span></div>
+              <h3>Structured Win-Back &amp; Multi-Year Plays</h3>
+              <p>10.2% of churn events are reactivations — build an automated 60/120-day win-back campaign referencing resolved features. Track true annual renewal survival separately from monthly billing once cohort windows mature past 12 months.</p>
+              <div class="roadmap-metric">Target: Lift reactivation yield &amp; cut blind exits</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Account Risk &amp; Reconciliation Explorer</h2>
+              <p class="card-sub">Showing top accounts matching filters (sorted by Active + Churned MRR).</p>
+            </div>
+            <div class="toolbar">
+              <div class="seg-group" id="acct-filter-group">
+                <button type="button" class="chip-btn active" data-amode="all">All</button>
+                <button type="button" class="chip-btn" data-amode="churned">Churned Flag</button>
+                <button type="button" class="chip-btn" data-amode="mismatch">Flag/Event Mismatch</button>
+              </div>
+              <input type="search" id="acct-search" class="search-input" placeholder="Search company or account ID…" aria-label="Search accounts" />
+            </div>
+          </div>
+          <div class="table-wrap table-scroll">
+            <table class="data-table" id="table-accounts">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Industry</th>
+                  <th>Referral</th>
+                  <th>Country</th>
+                  <th>Status</th>
+                  <th class="num">Active MRR</th>
+                  <th class="num">Lost MRR</th>
+                  <th class="num">Tickets</th>
+                  <th class="num">Churn Evts</th>
+                  <th>Audit Flag</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>5-Table Relational Data Integrity Audit</h2>
+              <p class="card-sub">Verified by <code>npm run verify</code> (32/32 assertions passing).</p>
+            </div>
+            <div class="legend-inline">
+              <a class="chip-btn link-chip" href="data/cleaned/accounts_enriched.csv" download>accounts_enriched.csv</a>
+              <a class="chip-btn link-chip" href="data/cleaned/subscriptions_enriched.csv" download>subscriptions_enriched.csv</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-integrity">
+              <thead>
+                <tr>
+                  <th>Table</th>
+                  <th>Check</th>
+                  <th class="num">Finding</th>
+                  <th>Severity</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>RavenStack SaaS Dataset (credited to <strong>River @ Rivalytics</strong>) · 33,100 rows across 5 tables · Snapshot: 2024-12-31</span>
+        <span>
+          <a href="docs/ANALYSIS_REPORT.md">Executive Report</a> ·
+          <a href="docs/DATASET_README.md">Dataset Dictionary</a> ·
+          <a href="https://github.com/Deepak-yd/FUTURE_DS_02" target="_blank" rel="noopener">GitHub Repo</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="chart-tooltip" class="tooltip hidden" role="status" aria-live="polite"></div>
+  <script src="data/dashboard_data.js"></script>
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>

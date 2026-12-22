@@ -1,0 +1,6 @@
+Test,Chi2,df,pValue,Interpretation
+Account Churn × Industry,8.8232,4,0.0657,Borderline signal (p<0.10)
+Account Churn × Referral Source,8.3566,4,0.0794,Borderline signal (p<0.10)
+Account Churn × Country,4.1321,6,0.6588,Not significant (small non-US n)
+Account Churn × Initial Plan Tier,0.0014,2,0.9993,No difference (flat ~22%)
+Account Churn × Trial Flag,0.9985,1,0.3177,Not significant

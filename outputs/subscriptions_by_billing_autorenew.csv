@@ -1,0 +1,11 @@
+Dimension,Value,Subscriptions,Churned,Churn %,Total MRR,Churned MRR
+Billing Frequency,monthly,2539,239,9.41,5741349,629766
+Billing Frequency,annual,2461,247,10.04,5597398,549373
+Auto-Renew,True,4005,390,9.74,9104308,968478
+Auto-Renew,False,995,96,9.65,2234439,210661
+Subscription Type,Paid,4222,408,9.66,11338747,1179139
+Subscription Type,Trial,778,78,10.03,0,0
+Upgrade Flag,False,4471,440,9.84,10075750,1087637
+Upgrade Flag,True,529,46,8.7,1262997,91502
+Downgrade Flag,False,4782,461,9.64,10879381,1155233
+Downgrade Flag,True,218,25,11.47,459366,23906

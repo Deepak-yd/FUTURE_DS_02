@@ -1,0 +1,82 @@
+{
+  "integrityRows": [
+    {
+      "Table": "All 5 tables",
+      "Check": "Referential Integrity (FK orphans)",
+      "Finding": 0,
+      "Severity": "Pass",
+      "Notes": "Zero orphan subscriptions, usage logs, tickets, or churn events"
+    },
+    {
+      "Table": "subscriptions",
+      "Check": "ARR = MRR × 12 consistency",
+      "Finding": 0,
+      "Severity": "Pass",
+      "Notes": "100% consistent across 5,000 rows; 778 trials have MRR = $0"
+    },
+    {
+      "Table": "subscriptions",
+      "Check": "Date order (end_date < start_date)",
+      "Finding": 0,
+      "Severity": "Pass",
+      "Notes": "4,514 blank end_date = active subs (exact match to churn_flag=False)"
+    },
+    {
+      "Table": "accounts vs churn_events",
+      "Check": "Active accounts with churn events",
+      "Finding": 277,
+      "Severity": "High",
+      "Notes": "accounts.churn_flag=True is 110 (22%), while churn_events spans 352 accounts; 35 churned accounts lack event logs"
+    },
+    {
+      "Table": "feature_usage",
+      "Check": "usage_date before sub.start_date",
+      "Finding": 19142,
+      "Severity": "High",
+      "Notes": "76.6% timestamp drift; 290 post-end_date. Do not use for lag-based predictive features without fixing"
+    },
+    {
+      "Table": "support_tickets",
+      "Check": "submitted_at before account.signup_date",
+      "Finding": 1077,
+      "Severity": "High",
+      "Notes": "53.8% timestamp drift; ticket metrics remain safe for aggregate SLA audits"
+    },
+    {
+      "Table": "feature_usage",
+      "Check": "Duplicate usage_id collisions",
+      "Finding": 21,
+      "Severity": "Medium",
+      "Notes": "3 identical (sub,date,feature) pairs; assigned surrogate row index during ETL"
+    },
+    {
+      "Table": "support_tickets",
+      "Check": "Missing satisfaction_score (CSAT)",
+      "Finding": 825,
+      "Severity": "Medium",
+      "Notes": "41.3% survey non-response; excluded from mean CSAT (n=1,175 rated)"
+    },
+    {
+      "Table": "churn_events",
+      "Check": "Blank feedback_text",
+      "Finding": 148,
+      "Severity": "Low",
+      "Notes": "24.7% exit comments omitted; retained with reason_code"
+    }
+  ],
+  "orphanSubs": 0,
+  "orphanUsage": 0,
+  "orphanTickets": 0,
+  "orphanChurns": 0,
+  "usageIdCollisions": 21,
+  "usageDupKeys": 3,
+  "usageBeforeSubStart": 19142,
+  "usageAfterSubEnd": 290,
+  "ticketsBeforeSignup": 1077,
+  "subsBeforeSignup": 0,
+  "arrMismatch": 0,
+  "csatNulls": 825,
+  "feedbackNulls": 148,
+  "activeWithChurnEvent": 277,
+  "churnedNoEvent": 35
+}

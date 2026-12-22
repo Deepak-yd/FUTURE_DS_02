@@ -1,0 +1,6 @@
+Segment,Total Accounts,Churned,Active,Churn Rate %,Wilson 95% CI Low %,Wilson 95% CI High %,Active MRR,Churned MRR,Avg Seats
+event,96,29,67,30.21,21.93,40.01,1660496,260954,21.24
+other,103,25,78,24.27,17.02,33.38,2104084,273644,21.82
+ads,98,23,75,23.47,16.18,32.76,1952542,194077,18.96
+organic,114,20,94,17.54,11.65,25.55,2533070,265637,20.2
+partner,89,13,76,14.61,8.74,23.4,1909416,184827,20.6

@@ -1,0 +1,25 @@
+KPI,Value,Unit
+Total Accounts,500,Accounts
+Churned Accounts (accounts.churn_flag),110,Accounts
+Account Churn Rate,22,%
+Total Subscriptions,5000,Subs
+Paid Subscriptions (MRR > $0),4222,Subs
+Trial Subscriptions (MRR = $0),778,Subs
+Churned Subscriptions,486,Subs
+Subscription Churn Rate (All),9.72,%
+Subscription Churn Rate (Paid Only),9.66,%
+Total Cumulative MRR,11338747,USD
+Active MRR (at Snapshot),10159608,USD
+Churned MRR,1179139,USD
+Active ARR (at Snapshot),121915296,USD
+Gross MRR Retention (Cohort Pool),89.6,%
+Paid Subscription ARPU (MRR),2685.63,USD/mo
+Churned Sub Median Lifetime,42,Days
+Churned Sub P25 Lifetime,11,Days
+Churned Sub Mean Lifetime,88.06,Days
+Churn Events Logged,600,Events
+Total Refunds Issued,8652.25,USD
+Reactivation Events,61,Events
+Support Tickets Logged,2000,Tickets
+CSAT Response Rate,58.75,%
+Average CSAT (Rated Only),3.98,1–5

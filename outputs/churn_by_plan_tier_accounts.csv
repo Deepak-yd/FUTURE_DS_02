@@ -1,0 +1,4 @@
+Segment,Total Accounts,Churned,Active,Churn Rate %,Wilson 95% CI Low %,Wilson 95% CI High %,Active MRR,Churned MRR,Avg Seats
+Enterprise,154,34,120,22.08,16.25,29.26,2894446,427710,19.69
+Basic,168,37,131,22.02,16.42,28.88,3719286,328588,22.01
+Pro,178,39,139,21.91,16.46,28.54,3545876,422841,19.95

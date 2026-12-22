@@ -1,0 +1,5 @@
+Priority,Tickets,Escalated,Escalation %,Avg Resolution (Hrs),Avg FRT (Mins),CSAT Rated,CSAT Response %,Avg CSAT
+urgent,514,23,4.47,34.57,85.53,301,58.56,3.97
+high,510,24,4.71,36.96,91.44,295,57.84,4
+medium,491,25,5.09,35.59,85.86,292,59.47,3.93
+low,485,23,4.74,36.35,91.15,287,59.18,4.02

@@ -1,0 +1,4 @@
+Plan Tier,Total Subs,Paid Subs,Trial Subs,Churned Subs,Churn %,Paid Churn %,Sub Share %,Total MRR,Active MRR,Churned MRR,MRR Share %,Avg Paid MRR,Est. Monthly Churn %,Est. Lifetime (Mo),Est. Gross LTV (80% GM)
+Enterprise,1723,1450,273,172,9.98,10.07,34.46,8473221,7546876,926345,74.73,5843.6,2.04,49.14,229705.52
+Pro,1675,1416,259,162,9.67,9.46,33.5,2105089,1924818,180271,18.57,1486.64,1.87,53.39,63495.3
+Basic,1602,1356,246,152,9.49,9.44,32.04,760437,687914,72523,6.71,560.79,1.8,55.49,24896.18

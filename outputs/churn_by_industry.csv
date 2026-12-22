@@ -1,0 +1,6 @@
+Segment,Total Accounts,Churned,Active,Churn Rate %,Wilson 95% CI Low %,Wilson 95% CI High %,Active MRR,Churned MRR,Avg Seats
+DevTools,113,35,78,30.97,23.19,40.01,2165043,238611,17.47
+FinTech,112,25,87,22.32,15.6,30.88,2416050,253446,21.72
+HealthTech,96,21,75,21.88,14.78,31.14,1759835,209277,19.63
+EdTech,79,13,66,16.46,9.88,26.15,1844424,198743,25.48
+Cybersecurity,100,16,84,16,10.1,24.42,1974256,279062,19.76

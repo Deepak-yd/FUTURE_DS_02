@@ -1,0 +1,24 @@
+{
+  "name": "future-ds-02-ravenstack-churn-retention",
+  "version": "1.0.0",
+  "description": "FUTURE_DS_02 — Multi-table SaaS customer retention & churn analytics on the RavenStack dataset (33,100 rows across 5 CSVs): relational ETL cleaning, cohort & Kaplan-Meier survival analysis, MRR/LTV economics, statistical testing, SVG charts, executive report, and interactive dashboard.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "analyze": "node scripts/analyze_retention.mjs",
+    "verify": "node scripts/verify_outputs.mjs",
+    "all": "node scripts/analyze_retention.mjs && node scripts/verify_outputs.mjs"
+  },
+  "keywords": [
+    "churn-analysis",
+    "customer-retention",
+    "saas-analytics",
+    "cohort-analysis",
+    "survival-analysis",
+    "mrr",
+    "ltv"
+  ]
+}

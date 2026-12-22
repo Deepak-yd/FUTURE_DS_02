@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400" role="img" aria-label="Reported Churn Reasons &amp; Lifecycle Signals (600 Churn Events)">
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 12.2px; fill: #64748B; }
+  .panel { font-size: 12.5px; font-weight: 700; fill: #334155; }
+  .lbl { font-size: 11px; fill: #475569; }
+  .tick { font-size: 10.2px; fill: #64748B; }
+  .val { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+  .leg { font-size: 11px; fill: #475569; }
+  .foot { font-size: 9.8px; fill: #94A3B8; }
+</style>
+<rect x="0" y="0" width="1040" height="400" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="0" y="0" width="1040" height="4" rx="2" fill="#2563EB"/>
+<text x="28" y="34" class="title">Reported Churn Reasons &amp; Lifecycle Signals (600 Churn Events)</text>
+<text x="28" y="54" class="subtitle">Top reason: features (114 events, 19.0%); 20.5% followed an upgrade within 90d; refunds totaled $8,652.25</text>
+<line x1="28" y1="68" x2="1012" y2="68" stroke="#E2E8F0"/>
+<text x="28" y="386" class="foot">Source: RavenStack SaaS Dataset (River @ Rivalytics) · 500 accounts, 5,000 subscriptions, 25,000 usage events, 2,000 tickets, 600 churn events (2023–2024).</text>
+<text x="36" y="94" class="panel">Reason Code Distribution (n=600)</text>
+<text x="125" y="126" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">features</text>
+<rect x="135" y="114" width="399.0" height="20" rx="3" fill="#DC2626" opacity="0.84"/>
+<text x="542.0" y="128" class="val">114 (19.0%)</text>
+<text x="125" y="164" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">support</text>
+<rect x="135" y="152" width="364.0" height="20" rx="3" fill="#D97706" opacity="0.84"/>
+<text x="507.0" y="166" class="val">104 (17.3%)</text>
+<text x="125" y="202" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">budget</text>
+<rect x="135" y="190" width="364.0" height="20" rx="3" fill="#D97706" opacity="0.84"/>
+<text x="507.0" y="204" class="val">104 (17.3%)</text>
+<text x="125" y="240" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">unknown</text>
+<rect x="135" y="228" width="332.5" height="20" rx="3" fill="#2563EB" opacity="0.84"/>
+<text x="475.5" y="242" class="val">95 (15.8%)</text>
+<text x="125" y="278" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">competitor</text>
+<rect x="135" y="266" width="322.0" height="20" rx="3" fill="#2563EB" opacity="0.84"/>
+<text x="465.0" y="280" class="val">92 (15.3%)</text>
+<text x="125" y="316" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">pricing</text>
+<rect x="135" y="304" width="318.5" height="20" rx="3" fill="#2563EB" opacity="0.84"/>
+<text x="461.5" y="318" class="val">91 (15.2%)</text>
+<text x="640" y="94" class="panel">Lifecycle &amp; Revenue Recovery Indicators</text>
+<rect x="640" y="112" width="365" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="640" y="112" width="4" height="48" rx="2" fill="#D97706"/>
+<text x="656" y="133" class="lbl" font-weight="700" fill="#0F172A">Preceding Upgrade (≤90d)</text>
+<text x="656" y="149" class="tick">Expansion-then-churn onboarding risk</text>
+<text x="989" y="142" text-anchor="end" font-size="18" font-weight="700" fill="#D97706">20.5%</text>
+<rect x="640" y="170" width="365" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="640" y="170" width="4" height="48" rx="2" fill="#DC2626"/>
+<text x="656" y="191" class="lbl" font-weight="700" fill="#0F172A">Preceding Downgrade (≤90d)</text>
+<text x="656" y="207" class="tick">Early contraction warning signal</text>
+<text x="989" y="200" text-anchor="end" font-size="18" font-weight="700" fill="#DC2626">8.8%</text>
+<rect x="640" y="228" width="365" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="640" y="228" width="4" height="48" rx="2" fill="#059669"/>
+<text x="656" y="249" class="lbl" font-weight="700" fill="#0F172A">Reactivations (Win-backs)</text>
+<text x="656" y="265" class="tick">Previously churned accounts returning</text>
+<text x="989" y="258" text-anchor="end" font-size="18" font-weight="700" fill="#059669">10.2%</text>
+<rect x="640" y="286" width="365" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="640" y="286" width="4" height="48" rx="2" fill="#2563EB"/>
+<text x="656" y="307" class="lbl" font-weight="700" fill="#0F172A">Total Refunds / Credits</text>
+<text x="656" y="323" class="tick">Issued across 142 events (23.7%)</text>
+<text x="989" y="316" text-anchor="end" font-size="18" font-weight="700" fill="#2563EB">$8,652</text>
+</svg>

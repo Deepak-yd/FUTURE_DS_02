@@ -1,0 +1,1270 @@
+{
+  "meta": {
+    "dataset": "RavenStack SaaS Subscription & Churn Dataset",
+    "authorCredit": "River @ Rivalytics",
+    "snapshotDate": "2024-12-31",
+    "tables": {
+      "accounts": 500,
+      "subscriptions": 5000,
+      "feature_usage": 25000,
+      "support_tickets": 2000,
+      "churn_events": 600
+    },
+    "totalRowsAcross5Tables": 33100
+  },
+  "kpis": {
+    "totalAccts": 500,
+    "churnedAccts": 110,
+    "acctChurnPct": 22,
+    "totalSubs": 5000,
+    "paidSubs": 4222,
+    "trialSubs": 778,
+    "churnedSubs": 486,
+    "activeSubs": 4514,
+    "subChurnPct": 9.72,
+    "paidSubChurnPct": 9.66,
+    "totalMRR": 11338747,
+    "activeMRR": 10159608,
+    "churnedMRR": 1179139,
+    "activeARR": 121915296,
+    "churnedARR": 14149668,
+    "grossMRRRetentionPct": 89.6,
+    "paidARPU": 2685.63,
+    "p25ChurnedDays": 11,
+    "medianChurnedDays": 42,
+    "p75ChurnedDays": 121,
+    "avgChurnedDays": 88.06,
+    "churnEventsCount": 600,
+    "churnEventsDistinctAccts": 352,
+    "totalRefunds": 8652.25,
+    "refundsCount": 142,
+    "postUpgradeChurnPct": 20.5,
+    "postDowngradeChurnPct": 8.83,
+    "reactivationPct": 10.17,
+    "ticketsCount": 2000,
+    "csatNulls": 825,
+    "csatRated": 1175
+  },
+  "integrity": {
+    "orphanSubs": 0,
+    "orphanUsage": 0,
+    "orphanTickets": 0,
+    "orphanChurns": 0,
+    "usageIdCollisions": 21,
+    "usageDupKeys": 3,
+    "usageBeforeSubStart": 19142,
+    "usageAfterSubEnd": 290,
+    "ticketsBeforeSignup": 1077,
+    "subsBeforeSignup": 0,
+    "arrMismatch": 0,
+    "csatNulls": 825,
+    "feedbackNulls": 148,
+    "activeWithChurnEvent": 277,
+    "churnedNoEvent": 35
+  },
+  "statTests": [
+    {
+      "Test": "Account Churn × Industry",
+      "Chi2": 8.8232,
+      "df": 4,
+      "pValue": 0.0657,
+      "Interpretation": "Borderline signal (p<0.10)"
+    },
+    {
+      "Test": "Account Churn × Referral Source",
+      "Chi2": 8.3566,
+      "df": 4,
+      "pValue": 0.0794,
+      "Interpretation": "Borderline signal (p<0.10)"
+    },
+    {
+      "Test": "Account Churn × Country",
+      "Chi2": 4.1321,
+      "df": 6,
+      "pValue": 0.6588,
+      "Interpretation": "Not significant (small non-US n)"
+    },
+    {
+      "Test": "Account Churn × Initial Plan Tier",
+      "Chi2": 0.0014,
+      "df": 2,
+      "pValue": 0.9993,
+      "Interpretation": "No difference (flat ~22%)"
+    },
+    {
+      "Test": "Account Churn × Trial Flag",
+      "Chi2": 0.9985,
+      "df": 1,
+      "pValue": 0.3177,
+      "Interpretation": "Not significant"
+    }
+  ],
+  "industry": [
+    {
+      "segment": "DevTools",
+      "total": 113,
+      "churned": 35,
+      "active": 78,
+      "churnPct": 30.97,
+      "ciLowPct": 23.19,
+      "ciHighPct": 40.01,
+      "activeMrr": 2165043,
+      "churnedMrr": 238611,
+      "avgSeats": 17.47
+    },
+    {
+      "segment": "FinTech",
+      "total": 112,
+      "churned": 25,
+      "active": 87,
+      "churnPct": 22.32,
+      "ciLowPct": 15.6,
+      "ciHighPct": 30.88,
+      "activeMrr": 2416050,
+      "churnedMrr": 253446,
+      "avgSeats": 21.72
+    },
+    {
+      "segment": "HealthTech",
+      "total": 96,
+      "churned": 21,
+      "active": 75,
+      "churnPct": 21.88,
+      "ciLowPct": 14.78,
+      "ciHighPct": 31.14,
+      "activeMrr": 1759835,
+      "churnedMrr": 209277,
+      "avgSeats": 19.63
+    },
+    {
+      "segment": "EdTech",
+      "total": 79,
+      "churned": 13,
+      "active": 66,
+      "churnPct": 16.46,
+      "ciLowPct": 9.88,
+      "ciHighPct": 26.15,
+      "activeMrr": 1844424,
+      "churnedMrr": 198743,
+      "avgSeats": 25.48
+    },
+    {
+      "segment": "Cybersecurity",
+      "total": 100,
+      "churned": 16,
+      "active": 84,
+      "churnPct": 16,
+      "ciLowPct": 10.1,
+      "ciHighPct": 24.42,
+      "activeMrr": 1974256,
+      "churnedMrr": 279062,
+      "avgSeats": 19.76
+    }
+  ],
+  "referral": [
+    {
+      "segment": "event",
+      "total": 96,
+      "churned": 29,
+      "active": 67,
+      "churnPct": 30.21,
+      "ciLowPct": 21.93,
+      "ciHighPct": 40.01,
+      "activeMrr": 1660496,
+      "churnedMrr": 260954,
+      "avgSeats": 21.24
+    },
+    {
+      "segment": "other",
+      "total": 103,
+      "churned": 25,
+      "active": 78,
+      "churnPct": 24.27,
+      "ciLowPct": 17.02,
+      "ciHighPct": 33.38,
+      "activeMrr": 2104084,
+      "churnedMrr": 273644,
+      "avgSeats": 21.82
+    },
+    {
+      "segment": "ads",
+      "total": 98,
+      "churned": 23,
+      "active": 75,
+      "churnPct": 23.47,
+      "ciLowPct": 16.18,
+      "ciHighPct": 32.76,
+      "activeMrr": 1952542,
+      "churnedMrr": 194077,
+      "avgSeats": 18.96
+    },
+    {
+      "segment": "organic",
+      "total": 114,
+      "churned": 20,
+      "active": 94,
+      "churnPct": 17.54,
+      "ciLowPct": 11.65,
+      "ciHighPct": 25.55,
+      "activeMrr": 2533070,
+      "churnedMrr": 265637,
+      "avgSeats": 20.2
+    },
+    {
+      "segment": "partner",
+      "total": 89,
+      "churned": 13,
+      "active": 76,
+      "churnPct": 14.61,
+      "ciLowPct": 8.74,
+      "ciHighPct": 23.4,
+      "activeMrr": 1909416,
+      "churnedMrr": 184827,
+      "avgSeats": 20.6
+    }
+  ],
+  "country": [
+    {
+      "segment": "DE",
+      "total": 25,
+      "churned": 8,
+      "active": 17,
+      "churnPct": 32,
+      "ciLowPct": 17.21,
+      "ciHighPct": 51.59,
+      "activeMrr": 337907,
+      "churnedMrr": 44111,
+      "avgSeats": 13.04
+    },
+    {
+      "segment": "US",
+      "total": 291,
+      "churned": 68,
+      "active": 223,
+      "churnPct": 23.37,
+      "ciLowPct": 18.87,
+      "ciHighPct": 28.56,
+      "activeMrr": 5988874,
+      "churnedMrr": 645721,
+      "avgSeats": 20.14
+    },
+    {
+      "segment": "FR",
+      "total": 22,
+      "churned": 5,
+      "active": 17,
+      "churnPct": 22.73,
+      "ciLowPct": 10.12,
+      "ciHighPct": 43.44,
+      "activeMrr": 489233,
+      "churnedMrr": 100563,
+      "avgSeats": 25.09
+    },
+    {
+      "segment": "IN",
+      "total": 49,
+      "churned": 10,
+      "active": 39,
+      "churnPct": 20.41,
+      "ciLowPct": 11.48,
+      "ciHighPct": 33.64,
+      "activeMrr": 1112736,
+      "churnedMrr": 81589,
+      "avgSeats": 22.67
+    },
+    {
+      "segment": "UK",
+      "total": 58,
+      "churned": 11,
+      "active": 47,
+      "churnPct": 18.97,
+      "ciLowPct": 10.93,
+      "ciHighPct": 30.85,
+      "activeMrr": 1045192,
+      "churnedMrr": 175279,
+      "avgSeats": 18
+    },
+    {
+      "segment": "CA",
+      "total": 23,
+      "churned": 4,
+      "active": 19,
+      "churnPct": 17.39,
+      "ciLowPct": 6.98,
+      "ciHighPct": 37.14,
+      "activeMrr": 434235,
+      "churnedMrr": 43327,
+      "avgSeats": 25.7
+    },
+    {
+      "segment": "AU",
+      "total": 32,
+      "churned": 4,
+      "active": 28,
+      "churnPct": 12.5,
+      "ciLowPct": 4.97,
+      "ciHighPct": 28.07,
+      "activeMrr": 751431,
+      "churnedMrr": 88549,
+      "avgSeats": 24.81
+    }
+  ],
+  "planSubs": [
+    {
+      "planTier": "Enterprise",
+      "totalSubs": 1723,
+      "paidSubs": 1450,
+      "trialSubs": 273,
+      "churnedSubs": 172,
+      "churnPct": 9.98,
+      "paidChurnPct": 10.07,
+      "subSharePct": 34.46,
+      "totalMRR": 8473221,
+      "activeMRR": 7546876,
+      "churnedMRR": 926345,
+      "mrrSharePct": 74.73,
+      "avgPaidMRR": 5843.6,
+      "estMonthlyChurnPct": 2.04,
+      "estLifetimeMonths": 49.14,
+      "estimatedLTV": 229705.52
+    },
+    {
+      "planTier": "Pro",
+      "totalSubs": 1675,
+      "paidSubs": 1416,
+      "trialSubs": 259,
+      "churnedSubs": 162,
+      "churnPct": 9.67,
+      "paidChurnPct": 9.46,
+      "subSharePct": 33.5,
+      "totalMRR": 2105089,
+      "activeMRR": 1924818,
+      "churnedMRR": 180271,
+      "mrrSharePct": 18.57,
+      "avgPaidMRR": 1486.64,
+      "estMonthlyChurnPct": 1.87,
+      "estLifetimeMonths": 53.39,
+      "estimatedLTV": 63495.3
+    },
+    {
+      "planTier": "Basic",
+      "totalSubs": 1602,
+      "paidSubs": 1356,
+      "trialSubs": 246,
+      "churnedSubs": 152,
+      "churnPct": 9.49,
+      "paidChurnPct": 9.44,
+      "subSharePct": 32.04,
+      "totalMRR": 760437,
+      "activeMRR": 687914,
+      "churnedMRR": 72523,
+      "mrrSharePct": 6.71,
+      "avgPaidMRR": 560.79,
+      "estMonthlyChurnPct": 1.8,
+      "estLifetimeMonths": 55.49,
+      "estimatedLTV": 24896.18
+    }
+  ],
+  "subSlices": [
+    {
+      "Dimension": "Billing Frequency",
+      "Value": "monthly",
+      "Subscriptions": 2539,
+      "Churned": 239,
+      "Churn %": 9.41,
+      "Total MRR": 5741349,
+      "Churned MRR": 629766
+    },
+    {
+      "Dimension": "Billing Frequency",
+      "Value": "annual",
+      "Subscriptions": 2461,
+      "Churned": 247,
+      "Churn %": 10.04,
+      "Total MRR": 5597398,
+      "Churned MRR": 549373
+    },
+    {
+      "Dimension": "Auto-Renew",
+      "Value": "True",
+      "Subscriptions": 4005,
+      "Churned": 390,
+      "Churn %": 9.74,
+      "Total MRR": 9104308,
+      "Churned MRR": 968478
+    },
+    {
+      "Dimension": "Auto-Renew",
+      "Value": "False",
+      "Subscriptions": 995,
+      "Churned": 96,
+      "Churn %": 9.65,
+      "Total MRR": 2234439,
+      "Churned MRR": 210661
+    },
+    {
+      "Dimension": "Subscription Type",
+      "Value": "Paid",
+      "Subscriptions": 4222,
+      "Churned": 408,
+      "Churn %": 9.66,
+      "Total MRR": 11338747,
+      "Churned MRR": 1179139
+    },
+    {
+      "Dimension": "Subscription Type",
+      "Value": "Trial",
+      "Subscriptions": 778,
+      "Churned": 78,
+      "Churn %": 10.03,
+      "Total MRR": 0,
+      "Churned MRR": 0
+    },
+    {
+      "Dimension": "Upgrade Flag",
+      "Value": "False",
+      "Subscriptions": 4471,
+      "Churned": 440,
+      "Churn %": 9.84,
+      "Total MRR": 10075750,
+      "Churned MRR": 1087637
+    },
+    {
+      "Dimension": "Upgrade Flag",
+      "Value": "True",
+      "Subscriptions": 529,
+      "Churned": 46,
+      "Churn %": 8.7,
+      "Total MRR": 1262997,
+      "Churned MRR": 91502
+    },
+    {
+      "Dimension": "Downgrade Flag",
+      "Value": "False",
+      "Subscriptions": 4782,
+      "Churned": 461,
+      "Churn %": 9.64,
+      "Total MRR": 10879381,
+      "Churned MRR": 1155233
+    },
+    {
+      "Dimension": "Downgrade Flag",
+      "Value": "True",
+      "Subscriptions": 218,
+      "Churned": 25,
+      "Churn %": 11.47,
+      "Total MRR": 459366,
+      "Churned MRR": 23906
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort": "2023-Q1",
+      "size": 31,
+      "mrr": 41648,
+      "rates": {
+        "M0": 100,
+        "M1": 100,
+        "M3": 100,
+        "M6": 96.77,
+        "M9": 93.55,
+        "M12": 90.32,
+        "M15": 87.1,
+        "M18": 83.87
+      }
+    },
+    {
+      "cohort": "2023-Q2",
+      "size": 106,
+      "mrr": 202694,
+      "rates": {
+        "M0": 100,
+        "M1": 99.06,
+        "M3": 99.06,
+        "M6": 98.11,
+        "M9": 95.28,
+        "M12": 94.34,
+        "M15": 91.51,
+        "M18": 90.57
+      }
+    },
+    {
+      "cohort": "2023-Q3",
+      "size": 203,
+      "mrr": 402265,
+      "rates": {
+        "M0": 100,
+        "M1": 99.01,
+        "M3": 96.55,
+        "M6": 92.61,
+        "M9": 90.64,
+        "M12": 88.67,
+        "M15": 86.7,
+        "M18": null
+      }
+    },
+    {
+      "cohort": "2023-Q4",
+      "size": 326,
+      "mrr": 667001,
+      "rates": {
+        "M0": 100,
+        "M1": 99.39,
+        "M3": 97.85,
+        "M6": 95.4,
+        "M9": 92.94,
+        "M12": 90.18,
+        "M15": null,
+        "M18": null
+      }
+    },
+    {
+      "cohort": "2024-Q1",
+      "size": 472,
+      "mrr": 1064291,
+      "rates": {
+        "M0": 100,
+        "M1": 99.15,
+        "M3": 96.82,
+        "M6": 94.07,
+        "M9": 91.53,
+        "M12": null,
+        "M15": null,
+        "M18": null
+      }
+    },
+    {
+      "cohort": "2024-Q2",
+      "size": 686,
+      "mrr": 1616165,
+      "rates": {
+        "M0": 100,
+        "M1": 99.42,
+        "M3": 97.08,
+        "M6": 93,
+        "M9": 92.11,
+        "M12": null,
+        "M15": null,
+        "M18": null
+      }
+    },
+    {
+      "cohort": "2024-Q3",
+      "size": 1107,
+      "mrr": 2348608,
+      "rates": {
+        "M0": 100,
+        "M1": 97.56,
+        "M3": 93.5,
+        "M6": 93.18,
+        "M9": null,
+        "M12": null,
+        "M15": null,
+        "M18": null
+      }
+    },
+    {
+      "cohort": "2024-Q4",
+      "size": 2069,
+      "mrr": 4996075,
+      "rates": {
+        "M0": 100,
+        "M1": 94.01,
+        "M3": null,
+        "M6": null,
+        "M9": null,
+        "M12": null,
+        "M15": null,
+        "M18": null
+      }
+    }
+  ],
+  "kmAll": [
+    {
+      "day": 0,
+      "survivalPct": 99.74,
+      "atRisk": 5000
+    },
+    {
+      "day": 7,
+      "survivalPct": 98.26,
+      "atRisk": 4697
+    },
+    {
+      "day": 14,
+      "survivalPct": 97.08,
+      "atRisk": 4438
+    },
+    {
+      "day": 30,
+      "survivalPct": 95.52,
+      "atRisk": 3962
+    },
+    {
+      "day": 45,
+      "survivalPct": 94.47,
+      "atRisk": 3620
+    },
+    {
+      "day": 60,
+      "survivalPct": 93.46,
+      "atRisk": 3334
+    },
+    {
+      "day": 90,
+      "survivalPct": 92.15,
+      "atRisk": 2831
+    },
+    {
+      "day": 120,
+      "survivalPct": 90.97,
+      "atRisk": 2408
+    },
+    {
+      "day": 150,
+      "survivalPct": 90.03,
+      "atRisk": 2074
+    },
+    {
+      "day": 180,
+      "survivalPct": 89.1,
+      "atRisk": 1756
+    },
+    {
+      "day": 240,
+      "survivalPct": 87.41,
+      "atRisk": 1268
+    },
+    {
+      "day": 300,
+      "survivalPct": 85.96,
+      "atRisk": 893
+    },
+    {
+      "day": 365,
+      "survivalPct": 84.73,
+      "atRisk": 610
+    },
+    {
+      "day": 420,
+      "survivalPct": 83.22,
+      "atRisk": 400
+    },
+    {
+      "day": 480,
+      "survivalPct": 80.75,
+      "atRisk": 258
+    },
+    {
+      "day": 540,
+      "survivalPct": 80.41,
+      "atRisk": 136
+    },
+    {
+      "day": 600,
+      "survivalPct": 79.72,
+      "atRisk": 64
+    }
+  ],
+  "kmByPlan": {
+    "Enterprise": [
+      {
+        "day": 0,
+        "survivalPct": 99.71,
+        "atRisk": 1723
+      },
+      {
+        "day": 7,
+        "survivalPct": 98.28,
+        "atRisk": 1624
+      },
+      {
+        "day": 14,
+        "survivalPct": 97.35,
+        "atRisk": 1546
+      },
+      {
+        "day": 30,
+        "survivalPct": 95.57,
+        "atRisk": 1373
+      },
+      {
+        "day": 45,
+        "survivalPct": 94.7,
+        "atRisk": 1251
+      },
+      {
+        "day": 60,
+        "survivalPct": 93.67,
+        "atRisk": 1156
+      },
+      {
+        "day": 90,
+        "survivalPct": 92.19,
+        "atRisk": 965
+      },
+      {
+        "day": 120,
+        "survivalPct": 90.57,
+        "atRisk": 812
+      },
+      {
+        "day": 150,
+        "survivalPct": 89.37,
+        "atRisk": 694
+      },
+      {
+        "day": 180,
+        "survivalPct": 88.39,
+        "atRisk": 589
+      },
+      {
+        "day": 240,
+        "survivalPct": 86.43,
+        "atRisk": 427
+      },
+      {
+        "day": 300,
+        "survivalPct": 84.88,
+        "atRisk": 284
+      },
+      {
+        "day": 365,
+        "survivalPct": 83.2,
+        "atRisk": 188
+      },
+      {
+        "day": 420,
+        "survivalPct": 82.17,
+        "atRisk": 120
+      },
+      {
+        "day": 480,
+        "survivalPct": 81.18,
+        "atRisk": 81
+      },
+      {
+        "day": 540,
+        "survivalPct": 81.18,
+        "atRisk": 43
+      },
+      {
+        "day": 600,
+        "survivalPct": 81.18,
+        "atRisk": 22
+      }
+    ],
+    "Pro": [
+      {
+        "day": 0,
+        "survivalPct": 99.7,
+        "atRisk": 1675
+      },
+      {
+        "day": 7,
+        "survivalPct": 98.23,
+        "atRisk": 1570
+      },
+      {
+        "day": 14,
+        "survivalPct": 96.63,
+        "atRisk": 1468
+      },
+      {
+        "day": 30,
+        "survivalPct": 95.1,
+        "atRisk": 1297
+      },
+      {
+        "day": 45,
+        "survivalPct": 93.8,
+        "atRisk": 1184
+      },
+      {
+        "day": 60,
+        "survivalPct": 92.65,
+        "atRisk": 1091
+      },
+      {
+        "day": 90,
+        "survivalPct": 91.45,
+        "atRisk": 941
+      },
+      {
+        "day": 120,
+        "survivalPct": 90.62,
+        "atRisk": 813
+      },
+      {
+        "day": 150,
+        "survivalPct": 89.89,
+        "atRisk": 700
+      },
+      {
+        "day": 180,
+        "survivalPct": 89.49,
+        "atRisk": 596
+      },
+      {
+        "day": 240,
+        "survivalPct": 88.14,
+        "atRisk": 421
+      },
+      {
+        "day": 300,
+        "survivalPct": 86.36,
+        "atRisk": 300
+      },
+      {
+        "day": 365,
+        "survivalPct": 85.63,
+        "atRisk": 202
+      },
+      {
+        "day": 420,
+        "survivalPct": 84.02,
+        "atRisk": 134
+      },
+      {
+        "day": 480,
+        "survivalPct": 80.95,
+        "atRisk": 84
+      },
+      {
+        "day": 540,
+        "survivalPct": 80.95,
+        "atRisk": 47
+      },
+      {
+        "day": 600,
+        "survivalPct": 80.95,
+        "atRisk": 22
+      }
+    ],
+    "Basic": [
+      {
+        "day": 0,
+        "survivalPct": 99.81,
+        "atRisk": 1602
+      },
+      {
+        "day": 7,
+        "survivalPct": 98.27,
+        "atRisk": 1503
+      },
+      {
+        "day": 14,
+        "survivalPct": 97.27,
+        "atRisk": 1424
+      },
+      {
+        "day": 30,
+        "survivalPct": 95.9,
+        "atRisk": 1292
+      },
+      {
+        "day": 45,
+        "survivalPct": 94.9,
+        "atRisk": 1185
+      },
+      {
+        "day": 60,
+        "survivalPct": 94.06,
+        "atRisk": 1087
+      },
+      {
+        "day": 90,
+        "survivalPct": 92.85,
+        "atRisk": 925
+      },
+      {
+        "day": 120,
+        "survivalPct": 91.74,
+        "atRisk": 783
+      },
+      {
+        "day": 150,
+        "survivalPct": 90.87,
+        "atRisk": 680
+      },
+      {
+        "day": 180,
+        "survivalPct": 89.43,
+        "atRisk": 571
+      },
+      {
+        "day": 240,
+        "survivalPct": 87.68,
+        "atRisk": 420
+      },
+      {
+        "day": 300,
+        "survivalPct": 86.67,
+        "atRisk": 309
+      },
+      {
+        "day": 365,
+        "survivalPct": 85.42,
+        "atRisk": 220
+      },
+      {
+        "day": 420,
+        "survivalPct": 83.59,
+        "atRisk": 146
+      },
+      {
+        "day": 480,
+        "survivalPct": 80.52,
+        "atRisk": 93
+      },
+      {
+        "day": 540,
+        "survivalPct": 79.55,
+        "atRisk": 46
+      },
+      {
+        "day": 600,
+        "survivalPct": 77.45,
+        "atRisk": 20
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2023-01",
+      "newSubs": 3,
+      "churnedSubs": 0,
+      "newMRR": 4684,
+      "churnedMRR": 0,
+      "netNewMRR": 4684
+    },
+    {
+      "month": "2023-02",
+      "newSubs": 11,
+      "churnedSubs": 0,
+      "newMRR": 11079,
+      "churnedMRR": 0,
+      "netNewMRR": 11079
+    },
+    {
+      "month": "2023-03",
+      "newSubs": 17,
+      "churnedSubs": 0,
+      "newMRR": 25885,
+      "churnedMRR": 0,
+      "netNewMRR": 25885
+    },
+    {
+      "month": "2023-04",
+      "newSubs": 31,
+      "churnedSubs": 1,
+      "newMRR": 41788,
+      "churnedMRR": 245,
+      "netNewMRR": 41543
+    },
+    {
+      "month": "2023-05",
+      "newSubs": 29,
+      "churnedSubs": 0,
+      "newMRR": 85919,
+      "churnedMRR": 0,
+      "netNewMRR": 85919
+    },
+    {
+      "month": "2023-06",
+      "newSubs": 46,
+      "churnedSubs": 1,
+      "newMRR": 74987,
+      "churnedMRR": 1176,
+      "netNewMRR": 73811
+    },
+    {
+      "month": "2023-07",
+      "newSubs": 59,
+      "churnedSubs": 1,
+      "newMRR": 120422,
+      "churnedMRR": 228,
+      "netNewMRR": 120194
+    },
+    {
+      "month": "2023-08",
+      "newSubs": 82,
+      "churnedSubs": 1,
+      "newMRR": 165621,
+      "churnedMRR": 686,
+      "netNewMRR": 164935
+    },
+    {
+      "month": "2023-09",
+      "newSubs": 62,
+      "churnedSubs": 0,
+      "newMRR": 116222,
+      "churnedMRR": 0,
+      "netNewMRR": 116222
+    },
+    {
+      "month": "2023-10",
+      "newSubs": 84,
+      "churnedSubs": 3,
+      "newMRR": 182518,
+      "churnedMRR": 5502,
+      "netNewMRR": 177016
+    },
+    {
+      "month": "2023-11",
+      "newSubs": 121,
+      "churnedSubs": 8,
+      "newMRR": 217219,
+      "churnedMRR": 23559,
+      "netNewMRR": 193660
+    },
+    {
+      "month": "2023-12",
+      "newSubs": 121,
+      "churnedSubs": 3,
+      "newMRR": 267264,
+      "churnedMRR": 20099,
+      "netNewMRR": 247165
+    },
+    {
+      "month": "2024-01",
+      "newSubs": 134,
+      "churnedSubs": 11,
+      "newMRR": 276933,
+      "churnedMRR": 16361,
+      "netNewMRR": 260572
+    },
+    {
+      "month": "2024-02",
+      "newSubs": 152,
+      "churnedSubs": 7,
+      "newMRR": 365442,
+      "churnedMRR": 14349,
+      "netNewMRR": 351093
+    },
+    {
+      "month": "2024-03",
+      "newSubs": 186,
+      "churnedSubs": 9,
+      "newMRR": 421916,
+      "churnedMRR": 19428,
+      "netNewMRR": 402488
+    },
+    {
+      "month": "2024-04",
+      "newSubs": 193,
+      "churnedSubs": 12,
+      "newMRR": 445858,
+      "churnedMRR": 14888,
+      "netNewMRR": 430970
+    },
+    {
+      "month": "2024-05",
+      "newSubs": 245,
+      "churnedSubs": 12,
+      "newMRR": 632549,
+      "churnedMRR": 23536,
+      "netNewMRR": 609013
+    },
+    {
+      "month": "2024-06",
+      "newSubs": 248,
+      "churnedSubs": 13,
+      "newMRR": 537758,
+      "churnedMRR": 20602,
+      "netNewMRR": 517156
+    },
+    {
+      "month": "2024-07",
+      "newSubs": 330,
+      "churnedSubs": 17,
+      "newMRR": 707816,
+      "churnedMRR": 28029,
+      "netNewMRR": 679787
+    },
+    {
+      "month": "2024-08",
+      "newSubs": 337,
+      "churnedSubs": 28,
+      "newMRR": 648426,
+      "churnedMRR": 40737,
+      "netNewMRR": 607689
+    },
+    {
+      "month": "2024-09",
+      "newSubs": 440,
+      "churnedSubs": 35,
+      "newMRR": 992366,
+      "churnedMRR": 77902,
+      "netNewMRR": 914464
+    },
+    {
+      "month": "2024-10",
+      "newSubs": 504,
+      "churnedSubs": 58,
+      "newMRR": 1173608,
+      "churnedMRR": 110057,
+      "netNewMRR": 1063551
+    },
+    {
+      "month": "2024-11",
+      "newSubs": 612,
+      "churnedSubs": 73,
+      "newMRR": 1549040,
+      "churnedMRR": 187112,
+      "netNewMRR": 1361928
+    },
+    {
+      "month": "2024-12",
+      "newSubs": 953,
+      "churnedSubs": 193,
+      "newMRR": 2273427,
+      "churnedMRR": 574643,
+      "netNewMRR": 1698784
+    }
+  ],
+  "reasons": [
+    {
+      "reason": "features",
+      "count": 114,
+      "refunds": 1905.9,
+      "preUp": 17,
+      "preDown": 9,
+      "react": 13,
+      "sharePct": 19
+    },
+    {
+      "reason": "support",
+      "count": 104,
+      "refunds": 1219.64,
+      "preUp": 28,
+      "preDown": 13,
+      "react": 6,
+      "sharePct": 17.33
+    },
+    {
+      "reason": "budget",
+      "count": 104,
+      "refunds": 1247.54,
+      "preUp": 24,
+      "preDown": 6,
+      "react": 12,
+      "sharePct": 17.33
+    },
+    {
+      "reason": "unknown",
+      "count": 95,
+      "refunds": 1742.39,
+      "preUp": 19,
+      "preDown": 9,
+      "react": 9,
+      "sharePct": 15.83
+    },
+    {
+      "reason": "competitor",
+      "count": 92,
+      "refunds": 1203.53,
+      "preUp": 17,
+      "preDown": 12,
+      "react": 12,
+      "sharePct": 15.33
+    },
+    {
+      "reason": "pricing",
+      "count": 91,
+      "refunds": 1333.25,
+      "preUp": 18,
+      "preDown": 4,
+      "react": 9,
+      "sharePct": 15.17
+    }
+  ],
+  "slaRows": [
+    {
+      "priority": "urgent",
+      "tickets": 514,
+      "escalated": 23,
+      "escRatePct": 4.47,
+      "avgResHrs": 34.57,
+      "avgFRTMins": 85.53,
+      "csatRated": 301,
+      "csatResponsePct": 58.56,
+      "avgCSAT": 3.97
+    },
+    {
+      "priority": "high",
+      "tickets": 510,
+      "escalated": 24,
+      "escRatePct": 4.71,
+      "avgResHrs": 36.96,
+      "avgFRTMins": 91.44,
+      "csatRated": 295,
+      "csatResponsePct": 57.84,
+      "avgCSAT": 4
+    },
+    {
+      "priority": "medium",
+      "tickets": 491,
+      "escalated": 25,
+      "escRatePct": 5.09,
+      "avgResHrs": 35.59,
+      "avgFRTMins": 85.86,
+      "csatRated": 292,
+      "csatResponsePct": 59.47,
+      "avgCSAT": 3.93
+    },
+    {
+      "priority": "low",
+      "tickets": 485,
+      "escalated": 23,
+      "escRatePct": 4.74,
+      "avgResHrs": 36.35,
+      "avgFRTMins": 91.15,
+      "csatRated": 287,
+      "csatResponsePct": 59.18,
+      "avgCSAT": 4.02
+    }
+  ],
+  "scenarios": [
+    {
+      "Scenario": "Reduce ALL churn by 10%",
+      "Target Lost MRR Base": 1179139,
+      "Churn Reduction %": 10,
+      "MRR Saved": 117913.9,
+      "ARR Saved": 1414966.8,
+      "Gross Margin Impact (80% GM ARR)": 1131973.44
+    },
+    {
+      "Scenario": "Reduce ALL churn by 20%",
+      "Target Lost MRR Base": 1179139,
+      "Churn Reduction %": 20,
+      "MRR Saved": 235827.8,
+      "ARR Saved": 2829933.6,
+      "Gross Margin Impact (80% GM ARR)": 2263946.88
+    },
+    {
+      "Scenario": "Reduce ALL churn by 30%",
+      "Target Lost MRR Base": 1179139,
+      "Churn Reduction %": 30,
+      "MRR Saved": 353741.7,
+      "ARR Saved": 4244900.4,
+      "Gross Margin Impact (80% GM ARR)": 3395920.32
+    },
+    {
+      "Scenario": "Reduce Enterprise churn by 25%",
+      "Target Lost MRR Base": 926345,
+      "Churn Reduction %": 25,
+      "MRR Saved": 231586.25,
+      "ARR Saved": 2779035,
+      "Gross Margin Impact (80% GM ARR)": 2223228
+    },
+    {
+      "Scenario": "Reduce Enterprise churn by 40%",
+      "Target Lost MRR Base": 926345,
+      "Churn Reduction %": 40,
+      "MRR Saved": 370538,
+      "ARR Saved": 4446456,
+      "Gross Margin Impact (80% GM ARR)": 3557164.8
+    }
+  ]
+}

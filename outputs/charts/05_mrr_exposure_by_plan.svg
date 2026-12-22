@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" width="1040" height="410" role="img" aria-label="MRR Exposure &amp; Churn Concentration by Plan Tier">
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 12.2px; fill: #64748B; }
+  .panel { font-size: 12.5px; font-weight: 700; fill: #334155; }
+  .lbl { font-size: 11px; fill: #475569; }
+  .tick { font-size: 10.2px; fill: #64748B; }
+  .val { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+  .leg { font-size: 11px; fill: #475569; }
+  .foot { font-size: 9.8px; fill: #94A3B8; }
+</style>
+<rect x="0" y="0" width="1040" height="410" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="0" y="0" width="1040" height="4" rx="2" fill="#2563EB"/>
+<text x="28" y="34" class="title">MRR Exposure &amp; Churn Concentration by Plan Tier</text>
+<text x="28" y="54" class="subtitle">Enterprise is 34.5% of subscriptions but 74.7% of MRR ($8.47M) — 1 avg Enterprise churn costs ~10.4× Basic</text>
+<line x1="28" y1="68" x2="1012" y2="68" stroke="#E2E8F0"/>
+<text x="28" y="396" class="foot">Source: RavenStack SaaS Dataset (River @ Rivalytics) · 500 accounts, 5,000 subscriptions, 25,000 usage events, 2,000 tickets, 600 churn events (2023–2024).</text>
+<text x="70" y="98" class="panel">Subscription Count % vs. MRR Share %</text>
+<line x1="70" y1="327.0" x2="480" y2="327.0" stroke="#E2E8F0" stroke-dasharray=""/>
+<text x="62" y="331.0" text-anchor="end" class="tick">0%</text>
+<line x1="70" y1="273.3" x2="480" y2="273.3" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="62" y="277.3" text-anchor="end" class="tick">20%</text>
+<line x1="70" y1="219.5" x2="480" y2="219.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="62" y="223.5" text-anchor="end" class="tick">40%</text>
+<line x1="70" y1="165.8" x2="480" y2="165.8" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="62" y="169.8" text-anchor="end" class="tick">60%</text>
+<line x1="70" y1="112.0" x2="480" y2="112.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="62" y="116.0" text-anchor="end" class="tick">80%</text>
+<rect x="106.3" y="234.4" width="29" height="92.6" rx="3" fill="#334155" opacity="0.55"/>
+<rect x="141.3" y="126.2" width="29" height="200.8" rx="3" fill="#2563EB"/>
+<text x="120.8" y="229.4" text-anchor="middle" class="tick" font-weight="700">34.5%</text>
+<text x="155.8" y="121.2" text-anchor="middle" class="val" fill="#2563EB">74.7%</text>
+<text x="138.3" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Enterprise</text>
+<text x="138.3" y="360" text-anchor="middle" class="tick">Paid ARPU $5,844</text>
+<rect x="243.0" y="237.0" width="29" height="90.0" rx="3" fill="#334155" opacity="0.55"/>
+<rect x="278.0" y="277.1" width="29" height="49.9" rx="3" fill="#2563EB"/>
+<text x="257.5" y="232.0" text-anchor="middle" class="tick" font-weight="700">33.5%</text>
+<text x="292.5" y="272.1" text-anchor="middle" class="val" fill="#2563EB">18.6%</text>
+<text x="275.0" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Pro</text>
+<text x="275.0" y="360" text-anchor="middle" class="tick">Paid ARPU $1,487</text>
+<rect x="379.7" y="240.9" width="29" height="86.1" rx="3" fill="#334155" opacity="0.55"/>
+<rect x="414.7" y="309.0" width="29" height="18.0" rx="3" fill="#2563EB"/>
+<text x="394.2" y="235.9" text-anchor="middle" class="tick" font-weight="700">32.0%</text>
+<text x="429.2" y="304.0" text-anchor="middle" class="val" fill="#2563EB">6.7%</text>
+<text x="411.7" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Basic</text>
+<text x="411.7" y="360" text-anchor="middle" class="tick">Paid ARPU $561</text>
+<text x="555" y="98" class="panel">Churned MRR ($) Lost by Plan Tier</text>
+<line x1="555" y1="327.0" x2="1005" y2="327.0" stroke="#E2E8F0" stroke-dasharray=""/>
+<text x="547" y="331.0" text-anchor="end" class="tick">$0</text>
+<line x1="555" y1="273.3" x2="1005" y2="273.3" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="547" y="277.3" text-anchor="end" class="tick">$250.0K</text>
+<line x1="555" y1="219.5" x2="1005" y2="219.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="547" y="223.5" text-anchor="end" class="tick">$500.0K</text>
+<line x1="555" y1="165.8" x2="1005" y2="165.8" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="547" y="169.8" text-anchor="end" class="tick">$750.0K</text>
+<line x1="555" y1="112.0" x2="1005" y2="112.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="547" y="116.0" text-anchor="end" class="tick">$1.00M</text>
+<rect x="602.0" y="127.8" width="56" height="199.2" rx="4" fill="#DC2626"/>
+<text x="630.0" y="120.8" text-anchor="middle" class="val" fill="#DC2626">$926.3K</text>
+<text x="630.0" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Enterprise</text>
+<text x="630.0" y="360" text-anchor="middle" class="tick">10.0% churn · Est. LTV $229.7K</text>
+<rect x="752.0" y="288.2" width="56" height="38.8" rx="4" fill="#D97706"/>
+<text x="780.0" y="281.2" text-anchor="middle" class="val" fill="#DC2626">$180.3K</text>
+<text x="780.0" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Pro</text>
+<text x="780.0" y="360" text-anchor="middle" class="tick">9.7% churn · Est. LTV $63.5K</text>
+<rect x="902.0" y="311.4" width="56" height="15.6" rx="4" fill="#D97706"/>
+<text x="930.0" y="304.4" text-anchor="middle" class="val" fill="#DC2626">$72.5K</text>
+<text x="930.0" y="345" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">Basic</text>
+<text x="930.0" y="360" text-anchor="middle" class="tick">9.5% churn · Est. LTV $24.9K</text>
+<rect x="810" y="30" width="11" height="10" rx="2" fill="#334155" opacity="0.55"/>
+<text x="826" y="39" class="leg">Subs %</text>
+<rect x="884" y="30" width="11" height="10" rx="2" fill="#2563EB"/>
+<text x="900" y="39" class="leg">MRR %</text>
+<rect x="952" y="30" width="11" height="10" rx="2" fill="#DC2626"/>
+<text x="968" y="39" class="leg">Lost</text>
+</svg>

@@ -1,0 +1,6 @@
+Scenario,Target Lost MRR Base,Churn Reduction %,MRR Saved,ARR Saved,Gross Margin Impact (80% GM ARR)
+Reduce ALL churn by 10%,1179139,10,117913.9,1414966.8,1131973.44
+Reduce ALL churn by 20%,1179139,20,235827.8,2829933.6,2263946.88
+Reduce ALL churn by 30%,1179139,30,353741.7,4244900.4,3395920.32
+Reduce Enterprise churn by 25%,926345,25,231586.25,2779035,2223228
+Reduce Enterprise churn by 40%,926345,40,370538,4446456,3557164.8

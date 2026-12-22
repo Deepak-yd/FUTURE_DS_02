@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" width="1040" height="430" role="img" aria-label="Kaplan-Meier Subscription Survival Curve (Day 0 to Day 600)">
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 12.2px; fill: #64748B; }
+  .panel { font-size: 12.5px; font-weight: 700; fill: #334155; }
+  .lbl { font-size: 11px; fill: #475569; }
+  .tick { font-size: 10.2px; fill: #64748B; }
+  .val { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+  .leg { font-size: 11px; fill: #475569; }
+  .foot { font-size: 9.8px; fill: #94A3B8; }
+</style>
+<rect x="0" y="0" width="1040" height="430" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="0" y="0" width="1040" height="4" rx="2" fill="#2563EB"/>
+<text x="28" y="34" class="title">Kaplan-Meier Subscription Survival Curve (Day 0 to Day 600)</text>
+<text x="28" y="54" class="subtitle">Overall survival: 92.2% at Day 90, 84.7% at Day 365 — 50% of churned subscriptions exit within 42 days (25% within 11 days)</text>
+<line x1="28" y1="68" x2="1012" y2="68" stroke="#E2E8F0"/>
+<text x="28" y="416" class="foot">Source: RavenStack SaaS Dataset (River @ Rivalytics) · 500 accounts, 5,000 subscriptions, 25,000 usage events, 2,000 tickets, 600 churn events (2023–2024).</text>
+<line x1="68" y1="354.0" x2="1004" y2="354.0" stroke="#E2E8F0" stroke-dasharray=""/>
+<text x="60" y="358.0" text-anchor="end" class="tick">65%</text>
+<line x1="68" y1="318.3" x2="1004" y2="318.3" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="322.3" text-anchor="end" class="tick">70%</text>
+<line x1="68" y1="282.6" x2="1004" y2="282.6" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="286.6" text-anchor="end" class="tick">75%</text>
+<line x1="68" y1="246.9" x2="1004" y2="246.9" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="250.9" text-anchor="end" class="tick">80%</text>
+<line x1="68" y1="211.1" x2="1004" y2="211.1" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="215.1" text-anchor="end" class="tick">85%</text>
+<line x1="68" y1="175.4" x2="1004" y2="175.4" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="179.4" text-anchor="end" class="tick">90%</text>
+<line x1="68" y1="139.7" x2="1004" y2="139.7" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="143.7" text-anchor="end" class="tick">95%</text>
+<line x1="68" y1="104.0" x2="1004" y2="104.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="60" y="108.0" text-anchor="end" class="tick">100%</text>
+<line x1="68.0" y1="104" x2="68.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="68.0" y="372" text-anchor="middle" class="tick">Day 0</text>
+<line x1="161.6" y1="104" x2="161.6" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="161.6" y="372" text-anchor="middle" class="tick">Day 60</text>
+<line x1="255.2" y1="104" x2="255.2" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="255.2" y="372" text-anchor="middle" class="tick">Day 120</text>
+<line x1="348.8" y1="104" x2="348.8" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="348.8" y="372" text-anchor="middle" class="tick">Day 180</text>
+<line x1="442.4" y1="104" x2="442.4" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="442.4" y="372" text-anchor="middle" class="tick">Day 240</text>
+<line x1="536.0" y1="104" x2="536.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="536.0" y="372" text-anchor="middle" class="tick">Day 300</text>
+<line x1="629.6" y1="104" x2="629.6" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="629.6" y="372" text-anchor="middle" class="tick">Day 360</text>
+<line x1="723.2" y1="104" x2="723.2" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="723.2" y="372" text-anchor="middle" class="tick">Day 420</text>
+<line x1="816.8" y1="104" x2="816.8" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="816.8" y="372" text-anchor="middle" class="tick">Day 480</text>
+<line x1="910.4" y1="104" x2="910.4" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="910.4" y="372" text-anchor="middle" class="tick">Day 540</text>
+<line x1="1004.0" y1="104" x2="1004.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="1004.0" y="372" text-anchor="middle" class="tick">Day 600</text>
+<rect x="68" y="104" width="70.2" height="250" fill="#FEF2F2" opacity="0.72"/>
+<line x1="138.2" y1="104" x2="138.2" y2="354" stroke="#DC2626" stroke-dasharray="4,3"/>
+<text x="144.2" y="120" class="tick" font-weight="700" fill="#DC2626">Early-Churn Window (≤45d)</text>
+<path d="M 68.0 106.1 H 78.9 V 116.3 H 89.8 V 122.9 H 114.8 V 135.6 H 138.2 V 141.9 H 161.6 V 149.2 H 208.4 V 159.8 H 255.2 V 171.4 H 302.0 V 179.9 H 348.8 V 186.9 H 442.4 V 200.9 H 536.0 V 212.0 H 637.4 V 224.0 H 723.2 V 231.4 H 816.8 V 238.4 H 910.4 V 238.4 H 1004.0 V 238.4" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M 68.0 106.1 H 78.9 V 116.6 H 89.8 V 128.1 H 114.8 V 139.0 H 138.2 V 148.3 H 161.6 V 156.5 H 208.4 V 165.1 H 255.2 V 171.0 H 302.0 V 176.2 H 348.8 V 179.1 H 442.4 V 188.7 H 536.0 V 201.4 H 637.4 V 206.6 H 723.2 V 218.1 H 816.8 V 240.1 H 910.4 V 240.1 H 1004.0 V 240.1" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3,2"/>
+<path d="M 68.0 105.4 H 78.9 V 116.4 H 89.8 V 123.5 H 114.8 V 133.3 H 138.2 V 140.4 H 161.6 V 146.4 H 208.4 V 155.1 H 255.2 V 163.0 H 302.0 V 169.2 H 348.8 V 179.5 H 442.4 V 192.0 H 536.0 V 199.2 H 637.4 V 208.1 H 723.2 V 221.2 H 816.8 V 243.1 H 910.4 V 250.1 H 1004.0 V 265.1" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="2,2"/>
+<path d="M 68.0 105.9 H 78.9 V 116.4 H 89.8 V 124.9 H 114.8 V 136.0 H 138.2 V 143.5 H 161.6 V 150.7 H 208.4 V 160.1 H 255.2 V 168.5 H 302.0 V 175.2 H 348.8 V 181.9 H 442.4 V 193.9 H 536.0 V 204.3 H 637.4 V 213.1 H 723.2 V 223.9 H 816.8 V 241.5 H 910.4 V 243.9 H 1004.0 V 248.9" fill="none" stroke="#0F172A" stroke-width="2.8" />
+<line x1="680" y1="35" x2="698" y2="35" stroke="#0F172A" stroke-width="2.8" />
+<text x="703" y="39" class="leg">All Subs</text>
+<line x1="766" y1="35" x2="784" y2="35" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="789" y="39" class="leg">Enterprise</text>
+<line x1="852" y1="35" x2="870" y2="35" stroke="#0D9488" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="875" y="39" class="leg">Pro</text>
+<line x1="938" y1="35" x2="956" y2="35" stroke="#D97706" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="961" y="39" class="leg">Basic</text>
+<circle cx="208.4" cy="160.1" r="4" fill="#0F172A"/>
+<text x="208.4" y="151.1" text-anchor="middle" class="val">92.2%</text>
+<circle cx="348.8" cy="181.9" r="4" fill="#0F172A"/>
+<text x="348.8" y="172.9" text-anchor="middle" class="val">89.1%</text>
+<circle cx="637.4" cy="213.1" r="4" fill="#0F172A"/>
+<text x="637.4" y="204.1" text-anchor="middle" class="val">84.7%</text>
+</svg>

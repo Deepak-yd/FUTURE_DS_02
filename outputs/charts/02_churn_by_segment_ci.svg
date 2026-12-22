@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" width="1040" height="430" role="img" aria-label="Account Churn Rate by Industry &amp; Referral Source (95% Wilson CI)">
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 12.2px; fill: #64748B; }
+  .panel { font-size: 12.5px; font-weight: 700; fill: #334155; }
+  .lbl { font-size: 11px; fill: #475569; }
+  .tick { font-size: 10.2px; fill: #64748B; }
+  .val { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+  .leg { font-size: 11px; fill: #475569; }
+  .foot { font-size: 9.8px; fill: #94A3B8; }
+</style>
+<rect x="0" y="0" width="1040" height="430" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="0" y="0" width="1040" height="4" rx="2" fill="#2563EB"/>
+<text x="28" y="34" class="title">Account Churn Rate by Industry &amp; Referral Source (95% Wilson CI)</text>
+<text x="28" y="54" class="subtitle">DevTools (31.0%) is 1.9× Cybersecurity (16.0%); event (30.2%) is 2.1× partner (14.6%)</text>
+<line x1="28" y1="68" x2="1012" y2="68" stroke="#E2E8F0"/>
+<text x="28" y="416" class="foot">Source: RavenStack SaaS Dataset (River @ Rivalytics) · 500 accounts, 5,000 subscriptions, 25,000 usage events, 2,000 tickets, 600 churn events (2023–2024).</text>
+<text x="36" y="100" class="panel">Churn Rate by Industry (Whiskers = 95% CI)</text>
+<line x1="140.0" y1="114" x2="140.0" y2="354" stroke="#E2E8F0" stroke-dasharray=""/>
+<text x="140.0" y="370" text-anchor="middle" class="tick">0%</text>
+<line x1="204.0" y1="114" x2="204.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="204.0" y="370" text-anchor="middle" class="tick">10%</text>
+<line x1="268.0" y1="114" x2="268.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="268.0" y="370" text-anchor="middle" class="tick">20%</text>
+<line x1="332.0" y1="114" x2="332.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="332.0" y="370" text-anchor="middle" class="tick">30%</text>
+<line x1="396.0" y1="114" x2="396.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="396.0" y="370" text-anchor="middle" class="tick">40%</text>
+<line x1="460.0" y1="114" x2="460.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="460.0" y="370" text-anchor="middle" class="tick">50%</text>
+<line x1="280.8" y1="110" x2="280.8" y2="354" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="280.8" y="386" text-anchor="middle" class="tick" font-weight="700" fill="#334155">Avg 22.0%</text>
+<text x="130" y="140" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">DevTools</text>
+<rect x="140" y="125" width="198.2" height="22" rx="3" fill="#DC2626" opacity="0.80"/>
+<line x1="288.4" y1="136" x2="396.1" y2="136" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="288.4" y1="131" x2="288.4" y2="141" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="396.1" y1="131" x2="396.1" y2="141" stroke="#0F172A" stroke-width="1.6"/>
+<text x="403.1" y="140" class="val" fill="#0F172A">31.0% <tspan font-weight="400" fill="#64748B">(35/113)</tspan></text>
+<text x="130" y="188" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">FinTech</text>
+<rect x="140" y="173" width="142.8" height="22" rx="3" fill="#2563EB" opacity="0.80"/>
+<line x1="239.8" y1="184" x2="337.6" y2="184" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="239.8" y1="179" x2="239.8" y2="189" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="337.6" y1="179" x2="337.6" y2="189" stroke="#0F172A" stroke-width="1.6"/>
+<text x="344.6" y="188" class="val" fill="#0F172A">22.3% <tspan font-weight="400" fill="#64748B">(25/112)</tspan></text>
+<text x="130" y="236" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">HealthTech</text>
+<rect x="140" y="221" width="140.0" height="22" rx="3" fill="#2563EB" opacity="0.80"/>
+<line x1="234.6" y1="232" x2="339.3" y2="232" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="234.6" y1="227" x2="234.6" y2="237" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="339.3" y1="227" x2="339.3" y2="237" stroke="#0F172A" stroke-width="1.6"/>
+<text x="346.3" y="236" class="val" fill="#0F172A">21.9% <tspan font-weight="400" fill="#64748B">(21/96)</tspan></text>
+<text x="130" y="284" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">EdTech</text>
+<rect x="140" y="269" width="105.3" height="22" rx="3" fill="#059669" opacity="0.80"/>
+<line x1="203.2" y1="280" x2="307.4" y2="280" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="203.2" y1="275" x2="203.2" y2="285" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="307.4" y1="275" x2="307.4" y2="285" stroke="#0F172A" stroke-width="1.6"/>
+<text x="314.4" y="284" class="val" fill="#0F172A">16.5% <tspan font-weight="400" fill="#64748B">(13/79)</tspan></text>
+<text x="130" y="332" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">Cybersecurity</text>
+<rect x="140" y="317" width="102.4" height="22" rx="3" fill="#059669" opacity="0.80"/>
+<line x1="204.6" y1="328" x2="296.3" y2="328" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="204.6" y1="323" x2="204.6" y2="333" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="296.3" y1="323" x2="296.3" y2="333" stroke="#0F172A" stroke-width="1.6"/>
+<text x="303.3" y="332" class="val" fill="#0F172A">16.0% <tspan font-weight="400" fill="#64748B">(16/100)</tspan></text>
+<text x="535" y="100" class="panel">Churn Rate by Referral Source (95% CI)</text>
+<line x1="639.0" y1="114" x2="639.0" y2="354" stroke="#E2E8F0" stroke-dasharray=""/>
+<text x="639.0" y="370" text-anchor="middle" class="tick">0%</text>
+<line x1="703.0" y1="114" x2="703.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="703.0" y="370" text-anchor="middle" class="tick">10%</text>
+<line x1="767.0" y1="114" x2="767.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="767.0" y="370" text-anchor="middle" class="tick">20%</text>
+<line x1="831.0" y1="114" x2="831.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="831.0" y="370" text-anchor="middle" class="tick">30%</text>
+<line x1="895.0" y1="114" x2="895.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="895.0" y="370" text-anchor="middle" class="tick">40%</text>
+<line x1="959.0" y1="114" x2="959.0" y2="354" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+<text x="959.0" y="370" text-anchor="middle" class="tick">50%</text>
+<line x1="779.8" y1="110" x2="779.8" y2="354" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="779.8" y="386" text-anchor="middle" class="tick" font-weight="700" fill="#334155">Avg 22.0%</text>
+<text x="629" y="140" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">event</text>
+<rect x="639" y="125" width="193.3" height="22" rx="3" fill="#DC2626" opacity="0.80"/>
+<line x1="779.4" y1="136" x2="895.1" y2="136" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="779.4" y1="131" x2="779.4" y2="141" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="895.1" y1="131" x2="895.1" y2="141" stroke="#0F172A" stroke-width="1.6"/>
+<text x="902.1" y="140" class="val" fill="#0F172A">30.2% <tspan font-weight="400" fill="#64748B">(29/96)</tspan></text>
+<text x="629" y="188" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">other</text>
+<rect x="639" y="173" width="155.3" height="22" rx="3" fill="#0D9488" opacity="0.80"/>
+<line x1="747.9" y1="184" x2="852.6" y2="184" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="747.9" y1="179" x2="747.9" y2="189" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="852.6" y1="179" x2="852.6" y2="189" stroke="#0F172A" stroke-width="1.6"/>
+<text x="859.6" y="188" class="val" fill="#0F172A">24.3% <tspan font-weight="400" fill="#64748B">(25/103)</tspan></text>
+<text x="629" y="236" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">ads</text>
+<rect x="639" y="221" width="150.2" height="22" rx="3" fill="#0D9488" opacity="0.80"/>
+<line x1="742.6" y1="232" x2="848.7" y2="232" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="742.6" y1="227" x2="742.6" y2="237" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="848.7" y1="227" x2="848.7" y2="237" stroke="#0F172A" stroke-width="1.6"/>
+<text x="855.7" y="236" class="val" fill="#0F172A">23.5% <tspan font-weight="400" fill="#64748B">(23/98)</tspan></text>
+<text x="629" y="284" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">organic</text>
+<rect x="639" y="269" width="112.3" height="22" rx="3" fill="#059669" opacity="0.80"/>
+<line x1="713.6" y1="280" x2="802.5" y2="280" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="713.6" y1="275" x2="713.6" y2="285" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="802.5" y1="275" x2="802.5" y2="285" stroke="#0F172A" stroke-width="1.6"/>
+<text x="809.5" y="284" class="val" fill="#0F172A">17.5% <tspan font-weight="400" fill="#64748B">(20/114)</tspan></text>
+<text x="629" y="332" text-anchor="end" class="lbl" font-weight="700" fill="#0F172A">partner</text>
+<rect x="639" y="317" width="93.5" height="22" rx="3" fill="#059669" opacity="0.80"/>
+<line x1="694.9" y1="328" x2="788.8" y2="328" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="694.9" y1="323" x2="694.9" y2="333" stroke="#0F172A" stroke-width="1.6"/>
+<line x1="788.8" y1="323" x2="788.8" y2="333" stroke="#0F172A" stroke-width="1.6"/>
+<text x="795.8" y="332" class="val" fill="#0F172A">14.6% <tspan font-weight="400" fill="#64748B">(13/89)</tspan></text>
+<text x="36" y="394" class="tick">Note: Chi-square tests show borderline signals — Industry (p≈0.066) &amp; Referral (p≈0.079); small-sample Country differences are not significant (p&gt;0.60).</text>
+</svg>
