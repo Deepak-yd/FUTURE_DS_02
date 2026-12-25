@@ -27,8 +27,6 @@
 <text x="64" y="164.8" text-anchor="end" class="tick">38h</text>
 <line x1="72" y1="112.0" x2="492" y2="112.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
 <text x="64" y="116.0" text-anchor="end" class="tick">50h</text>
-<line x1="72" y1="260.2" x2="492" y2="260.2" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="488" y="255.2" text-anchor="end" class="tick" font-weight="700" fill="#059669">Best-practice Urgent SLA: ≤12h</text>
 <rect x="98.5" y="172.2" width="52" height="134.8" rx="4" fill="#DC2626" opacity="0.86"/>
 <text x="124.5" y="165.2" text-anchor="middle" class="val" fill="#DC2626">34.6h</text>
 <text x="124.5" y="325" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">URGENT</text>
@@ -45,6 +43,9 @@
 <text x="439.5" y="158.2" text-anchor="middle" class="val" fill="#0F172A">36.4h</text>
 <text x="439.5" y="325" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">LOW</text>
 <text x="439.5" y="340" text-anchor="middle" class="tick">CSAT 4.02 · n=485</text>
+<line x1="72" y1="260.2" x2="492" y2="260.2" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="304" y="240.2" width="186" height="16" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="397" y="252.2" text-anchor="middle" class="tick" font-weight="700" fill="#059669">Target Urgent SLA: ≤12h</text>
 <text x="570" y="98" class="panel">Avg. First Response Time (Minutes)</text>
 <line x1="570" y1="307.0" x2="1000" y2="307.0" stroke="#E2E8F0" stroke-dasharray=""/>
 <text x="562" y="311.0" text-anchor="end" class="tick">0m</text>
@@ -56,8 +57,6 @@
 <text x="562" y="164.8" text-anchor="end" class="tick">90m</text>
 <line x1="570" y1="112.0" x2="1000" y2="112.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
 <text x="562" y="116.0" text-anchor="end" class="tick">120m</text>
-<line x1="570" y1="258.3" x2="1000" y2="258.3" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="996" y="253.3" text-anchor="end" class="tick" font-weight="700" fill="#059669">Best-practice Urgent FRT: ≤30m</text>
 <rect x="597.8" y="168.0" width="52" height="139.0" rx="4" fill="#DC2626" opacity="0.86"/>
 <text x="623.8" y="161.0" text-anchor="middle" class="val" fill="#DC2626">85.5m</text>
 <text x="623.8" y="325" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">URGENT</text>
@@ -74,4 +73,7 @@
 <text x="946.3" y="151.9" text-anchor="middle" class="val" fill="#0F172A">91.2m</text>
 <text x="946.3" y="325" text-anchor="middle" class="lbl" font-weight="700" fill="#0F172A">LOW</text>
 <text x="946.3" y="340" text-anchor="middle" class="tick">CSAT 4.02 · n=485</text>
+<line x1="570" y1="258.3" x2="1000" y2="258.3" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="812" y="238.3" width="186" height="16" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="905" y="250.3" text-anchor="middle" class="tick" font-weight="700" fill="#059669">Target Urgent FRT: ≤30m</text>
 </svg>

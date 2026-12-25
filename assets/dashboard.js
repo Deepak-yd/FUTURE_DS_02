@@ -588,6 +588,11 @@
   });
   document.getElementById('acct-search').addEventListener('input', (e) => { state.acctSearch = e.target.value; renderAccounts(curAccts); });
 
+  const urlTab = new URLSearchParams(window.location?.search || '').get('tab');
+  if (urlTab) {
+    const tBtn = document.querySelector(`.tab-btn[data-tab="${urlTab}"]`);
+    if (tBtn) tBtn.click();
+  }
   renderReasons();
   renderIntegrity();
   updateAll();

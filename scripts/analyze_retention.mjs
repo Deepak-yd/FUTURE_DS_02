@@ -238,7 +238,7 @@ function chartMonthlyMRR(monthly) {
 }
 
 function chartSegmentCI(indRows, refRows, avgChurn) {
-  const W = 1040, H = 430;
+  const W = 1040, H = 450;
   const indTop = indRows[0], indBot = indRows[indRows.length - 1];
   const refTop = refRows[0], refBot = refRows[refRows.length - 1];
   const p = svgOpen(
@@ -281,7 +281,7 @@ function chartSegmentCI(indRows, refRows, avgChurn) {
   drawPanel(indRows, 36, 470, 'Churn Rate by Industry (Whiskers = 95% CI)', COL.blue);
   drawPanel(refRows, 535, 470, 'Churn Rate by Referral Source (95% CI)', COL.teal);
 
-  p.push(`<text x="36" y="${H - 36}" class="tick">Note: Chi-square tests show borderline signals — Industry (p≈0.066) &amp; Referral (p≈0.079); small-sample Country differences are not significant (p&gt;0.60).</text>`);
+  p.push(`<text x="36" y="${H - 32}" class="tick">Note: Chi-square tests show borderline signals — Industry (p≈0.066) &amp; Referral (p≈0.079); small-sample Country differences are not significant (p&gt;0.60).</text>`);
   p.push(`</svg>`);
   return p.join('\n');
 }
@@ -330,7 +330,7 @@ function chartCohortHeatmap(cohorts, horizons) {
 }
 
 function chartKaplanMeier(kmAll, kmByPlan, medianChurnedDays, p25ChurnedDays) {
-  const W = 1040, H = 430;
+  const W = 1040, H = 450;
   const d90 = kmAll.find((x) => x.day === 90)?.survivalPct ?? 0;
   const d365 = kmAll.find((x) => x.day === 365)?.survivalPct ?? 0;
   const p = svgOpen(
@@ -385,12 +385,14 @@ function chartKaplanMeier(kmAll, kmByPlan, medianChurnedDays, p25ChurnedDays) {
     p.push(`<text x="${lx + 23}" y="39" class="leg">${lbl}</text>`);
   });
 
-  // Annotations on All curve
+  // Annotations on All curve (white pill backing for crisp legibility)
   for (const dm of [90, 180, 365]) {
     const pt = kmAll.find((x) => x.day === dm);
     if (pt) {
-      p.push(`<circle cx="${xOf(dm).toFixed(1)}" cy="${yOf(pt.survivalPct).toFixed(1)}" r="4" fill="${COL.ink}"/>`);
-      p.push(`<text x="${xOf(dm).toFixed(1)}" y="${(yOf(pt.survivalPct) - 9).toFixed(1)}" text-anchor="middle" class="val">${fmtPct(pt.survivalPct)}</text>`);
+      const px = xOf(dm), py = yOf(pt.survivalPct);
+      p.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${COL.ink}"/>`);
+      p.push(`<rect x="${(px - 22).toFixed(1)}" y="${(py - 22).toFixed(1)}" width="44" height="15" rx="3" fill="#FFFFFF" opacity="0.92"/>`);
+      p.push(`<text x="${px.toFixed(1)}" y="${(py - 11).toFixed(1)}" text-anchor="middle" class="val">${fmtPct(pt.survivalPct)}</text>`);
     }
   }
   p.push(`</svg>`);
@@ -520,10 +522,6 @@ function chartSupportSLA(slaRows) {
       p.push(`<line x1="${pL}" y1="${y.toFixed(1)}" x2="${pL + pW}" y2="${y.toFixed(1)}" stroke="${COL.grid}" stroke-dasharray="${i === 0 ? '' : '3,3'}"/>`);
       p.push(`<text x="${pL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="tick">${Math.round(v)}${unit}</text>`);
     }
-    const ty = bot - (target / maxV) * h;
-    p.push(`<line x1="${pL}" y1="${ty.toFixed(1)}" x2="${pL + pW}" y2="${ty.toFixed(1)}" stroke="${COL.emerald}" stroke-width="1.4" stroke-dasharray="5,4"/>`);
-    p.push(`<text x="${pL + pW - 4}" y="${(ty - 5).toFixed(1)}" text-anchor="end" class="tick" font-weight="700" fill="${COL.emerald}">${targetLbl}</text>`);
-
     const slot = pW / slaRows.length;
     slaRows.forEach((r, i) => {
       const cx = pL + i * slot + slot / 2;
@@ -533,10 +531,15 @@ function chartSupportSLA(slaRows) {
       p.push(`<text x="${cx.toFixed(1)}" y="${bot + 18}" text-anchor="middle" class="lbl" font-weight="700" fill="${COL.ink}">${r.priority.toUpperCase()}</text>`);
       p.push(`<text x="${cx.toFixed(1)}" y="${bot + 33}" text-anchor="middle" class="tick">CSAT ${r.avgCSAT.toFixed(2)} · n=${r.tickets}</text>`);
     });
+    // Draw SLA target line + crisp pill badge AFTER bars so it isn't obscured by bar fill
+    const ty = bot - (target / maxV) * h;
+    p.push(`<line x1="${pL}" y1="${ty.toFixed(1)}" x2="${pL + pW}" y2="${ty.toFixed(1)}" stroke="${COL.emerald}" stroke-width="1.8" stroke-dasharray="6,4"/>`);
+    p.push(`<rect x="${pL + pW - 188}" y="${(ty - 20).toFixed(1)}" width="186" height="16" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>`);
+    p.push(`<text x="${pL + pW - 95}" y="${(ty - 8).toFixed(1)}" text-anchor="middle" class="tick" font-weight="700" fill="${COL.emerald}">${targetLbl}</text>`);
   };
 
-  draw(72, 420, 'Avg. Resolution Time (Hours)', 'avgResHrs', 'h', COL.blue, 12, 'Best-practice Urgent SLA: ≤12h');
-  draw(570, 430, 'Avg. First Response Time (Minutes)', 'avgFRTMins', 'm', COL.violet, 30, 'Best-practice Urgent FRT: ≤30m');
+  draw(72, 420, 'Avg. Resolution Time (Hours)', 'avgResHrs', 'h', COL.blue, 12, 'Target Urgent SLA: ≤12h');
+  draw(570, 430, 'Avg. First Response Time (Minutes)', 'avgFRTMins', 'm', COL.violet, 30, 'Target Urgent FRT: ≤30m');
   p.push(`</svg>`);
   return p.join('\n');
 }
